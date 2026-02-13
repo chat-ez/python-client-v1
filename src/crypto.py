@@ -3,12 +3,14 @@ import getpass
 import cryptography.hazmat.primitives.asymmetric.rsa as rsa
 import cryptography.hazmat.primitives.serialization as serialization
 
+PRIVATE_KEY_PATH = "../private_key.pem"
+PUBLIC_KEY_PATH = "../public_key.pem"
 
 def get_keys():
     private_key = None
     public_key = None
     try:
-        with open("private_key.pem", "rb") as f:
+        with open(PRIVATE_KEY_PATH, "rb") as f:
             private_key = serialization.load_pem_private_key(
                 f.read(),
                 # password=getpass.getpass("Enter passphrase for private key: ").encode()
@@ -18,7 +20,7 @@ def get_keys():
         print(f"Failed to load private key: {e}")
 
     try:
-        with open("public_key.pem", "rb") as f:
+        with open(PUBLIC_KEY_PATH   , "rb") as f:
             public_key = serialization.load_pem_public_key(f.read())
     except Exception as e:
         print(f"Failed to load public key: {e}")
@@ -26,11 +28,11 @@ def get_keys():
     return True, private_key, public_key
 
 def check_keys():
-    # check if key files exist, if not, generate new ones  
+    # check if key files exist, if not, generate new ones
     try:
-        with open("private_key.pem", "rb") as f:
+        with open(PRIVATE_KEY_PATH, "rb") as f:
             pass
-        with open("public_key.pem", "rb") as f:
+        with open(PUBLIC_KEY_PATH, "rb") as f:
             pass
         return get_keys()[0]  # Return True if keys are loaded successfully
     
@@ -38,7 +40,7 @@ def check_keys():
         print("Key files not found. Generating new RSA key pair...")
         return generate_rsa_keypair()
 
-def generate_rsa_keypair(private_path="private_key.pem", public_path="public_key.pem"):
+def generate_rsa_keypair(private_path=PRIVATE_KEY_PATH, public_path=PUBLIC_KEY_PATH):
     # Generate RSA 4096-bit key
     private_key = rsa.generate_private_key(
         public_exponent=65537,
